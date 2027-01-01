@@ -1,0 +1,8 @@
+build/
+*.elf
+src/webpage.inc
+.DS_Store
+# never publish files copied from a game or the console
+*.prx
+*.sprx
+*.bin
