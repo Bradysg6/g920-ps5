@@ -3,7 +3,8 @@
 Plug a Logitech G920 (the Xbox wheel) straight into a jailbroken PS5 and Gran Turismo 7 sees a Logitech G29, with the
 game's own force feedback. No adapter.
 
-**This is a beta.** It has been driven on one PS5, on firmware 14.42, with one G920 and one copy of Gran Turismo 7.
+**This is a beta.** It has been driven on one PS5, on firmware 14.42, with one G920 and one copy of Gran Turismo 7
+(PPSA01317, believed to be version 1.71).
 
 ![The settings page, here with a made-up drive](docs/settings-page.jpg)
 
@@ -24,7 +25,8 @@ game's own force feedback. No adapter.
 | Steering, pedals, force feedback in races | Driven on a PS5 |
 | Switching the wheel out of Xbox mode | Driven on a PS5 |
 | Settings page, used while driving | Driven on a PS5 |
-| Paddles, every button, clutch in the game | Passes tests on a computer, not yet confirmed in the game |
+| Paddle shifters, D-pad, A, B, X and Y in the game | Used on a PS5 |
+| Clutch and the other buttons in the game | Passes tests on a computer, not yet confirmed in the game |
 | Damping, friction, spring, steering range, pedal settings | Passes tests on a computer, not yet confirmed on a PS5 |
 | Logitech H-pattern shifter | Passes tests on a computer, not yet tried |
 | Unplugging the wheel mid-drive, rest mode, long sessions | Not yet tried |
