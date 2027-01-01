@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121412">
+<title>G920 settings</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#121412;--panel:#1b1e1b;--line:#333832;--text:#eceee6;--soft:#a5aca0;--lume:#c3d6a4;--needle:#ff7a3c;--stop:#e5484d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--lume);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:18px;font-weight:650}
+h2{font-size:20px;font-weight:650}
+h3{font-size:16px;font-weight:600}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+header div{flex:1;min-width:0}
+#stop{background:var(--stop);border-color:var(--stop);color:#1a0506;font-weight:650;white-space:nowrap}
+#stop.off{background:var(--lume);border-color:var(--lume);color:#15190f}
+main{padding:0 16px 40px;max-width:1240px;margin:0 auto}
+#live{position:sticky;top:0;z-index:2;background:var(--bg);display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+#dial{width:100%;display:block}
+#dial text{fill:var(--text);font-size:23px;font-weight:600;text-anchor:middle}
+canvas{width:100%;height:84px;display:block}
+#clip{min-height:1.45em}
+.key{display:flex;gap:4px 14px;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+nav{display:flex;gap:4px;margin:12px 0 4px}
+nav button{flex:1;border-color:transparent;color:var(--soft);padding:0 8px}
+nav button[aria-selected=true]{color:var(--text);background:var(--panel);border-color:var(--line)}
+section{padding:16px 0}
+section>h2{margin-bottom:4px}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}
+.row .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row p{margin-top:6px}
+.row output{font-size:20px;font-weight:600;color:var(--lume);white-space:nowrap}
+.slide{display:flex;align-items:center;gap:10px;margin-top:4px}
+.slide button{width:44px;padding:0;font-size:20px;flex:none}
+input[type=range]{flex:1;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--lume),var(--lume)) 0/var(--at,0%) 100% no-repeat var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--lume)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--text);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--text);border:0}
+.pedal{padding:16px 0;border-bottom:1px solid var(--line)}
+.pedal .row{border:0;padding:8px 0}
+.bars{display:grid;grid-template-columns:auto 1fr 3.2em;gap:4px 10px;align-items:center;margin:8px 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--soft)}
+.bar.out b{background:var(--needle)}
+.bars span:nth-child(3n){text-align:right}
+.profile{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.profile div{flex:1;min-width:0}
+form{display:flex;gap:8px;margin-top:16px}
+form input{flex:1;min-width:0;height:44px;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:16px}
+.main{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+#say{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;max-width:420px;padding:12px 16px;border-radius:8px;background:var(--text);color:var(--bg);z-index:3}
+@media(min-width:900px){
+ header{max-width:1240px;margin:0 auto}
+ main{display:grid;grid-template-columns:340px 1fr 1fr;gap:0 40px;align-items:start}
+ #live{grid-template-columns:1fr;top:16px;border:0;grid-row:1/4}
+ #dial{max-width:240px;margin:0 auto}
+ canvas{height:150px}
+ nav{display:none}
+ section[hidden]{display:block!important}
+ #profiles{grid-column:2/4}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>G920 settings</h1><p id="status" class="small soft" role="status">Connecting to the PS5</p></div>
+ <button id="stop" type="button" disabled>Stop forces</button>
+</header>
+<main>
+ <div id="live">
+  <svg id="dial" viewBox="0 0 120 104" role="img" aria-label="Steering angle">
+   <path d="M20.4 94A52 52 0 1 1 99.6 94" fill="none" stroke="#333832" stroke-width="3"/>
+   <g id="ticks" stroke="#c3d6a4" stroke-width="2"></g>
+   <g id="hand"><path d="M60 14L62.5 38H57.5Z" fill="#ff7a3c"/></g>
+   <text id="angle" x="60" y="70">0°</text>
+  </svg>
+  <div>
+   <canvas id="graph" role="img" aria-label="Force over the last 8 seconds"></canvas>
+   <p class="key small soft"><span><i style="background:#8b9484"></i>GT7 asks</span><span><i style="background:#ff7a3c"></i>Wheel gets <span id="now">0%</span></span><span id="clip"></span></p>
+  </div>
+ </div>
+ <nav role="tablist" aria-label="Settings">
+  <button type="button" role="tab" data-tab="force" aria-controls="force">Force</button>
+  <button type="button" role="tab" data-tab="controls" aria-controls="controls">Controls</button>
+  <button type="button" role="tab" data-tab="profiles" aria-controls="profiles">Profiles</button>
+ </nav>
+ <section id="force"><h2>Force feedback</h2><div data-rows="strength lift detail limit smooth"></div>
+  <h2 style="margin-top:28px">Extra feel</h2><p class="soft small">Added by the wheel itself, on top of what GT7 sends.</p><div data-rows="damper friction spring"></div></section>
+ <section id="controls"><h2>Steering and pedals</h2><div data-rows="range"></div><div id="pedals"></div></section>
+ <section id="profiles"><h2>Profiles</h2><p id="current" class="soft small"></p><div id="list"></div>
+  <form id="save"><input id="name" maxlength="23" placeholder="Name, such as Gr3 cars" aria-label="Profile name" autocomplete="off"><button class="main">Save profile</button></form></section>
+</main>
+<p id="say" role="alert" hidden></p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ROWS={
+ strength:["Strength","%",5,"How much of GT7's force reaches the wheel. 100% is what a G29 is sent."],
+ lift:["Weak force lift","%",1,"Helps small forces get past the friction in the gears. Lower it if the wheel shakes on straights."],
+ detail:["Small force detail","%",5,"Above 100% raises light forces more than heavy ones."],
+ limit:["Maximum force","%",5,"The wheel never pulls harder than this."],
+ smooth:["Smoothing","%",5,"Softens notchy forces, but adds a little delay."],
+ damper:["Damping","%",5,"Makes the wheel heavier the faster you turn it. Calms shaking."],
+ friction:["Friction","%",5,"A steady resistance to turning."],
+ spring:["Centering spring","%",5,"Pulls the wheel to the middle, even when parked."],
+ range:["Steering range","°",10,"How far the wheel turns from lock to lock. Change it while parked."],
+ start:["Starts at","%",1,"Ignores the first part of the travel."],
+ end:["Full at","%",1,"Counts as fully pressed from here."],
+ curve:["Curve","%",5,"Above 100% is gentler at first, below is quicker."]
+};
+const PEDALS={gas:"Throttle",brake:"Brake",clutch:"Clutch"};
+const row={};let state=null,busy=0,waiting={},timer=0,active=null;
+
+function make(key,box){
+ const [label,unit,step,hint]=ROWS[key.replace(/^(gas|brake|clutch)_/,"")];
+ const pedal=PEDALS[key.split("_")[0]],full=pedal&&key.includes("_")?pedal+" "+label.toLowerCase():label;
+ const d=document.createElement("div");d.className="row";
+ d.innerHTML='<div class="top"><h3></h3><output></output></div><div class="slide"><button type="button">−</button><input type="range"><button type="button">+</button></div><p class="soft small"></p>';
+ d.querySelector("h3").textContent=label;d.querySelector("p").textContent=hint;
+ const i=d.querySelector("input"),[less,more]=d.querySelectorAll("button"),o=d.querySelector("output");
+ i.setAttribute("aria-label",full);less.setAttribute("aria-label","Lower "+full.toLowerCase());more.setAttribute("aria-label","Raise "+full.toLowerCase());
+ i.step=step;
+ const show=v=>{i.value=v;o.textContent=v+unit;i.setAttribute("aria-valuetext",v+unit);i.style.setProperty("--at",(v-i.min)/(i.max-i.min)*100+"%")};
+ /* the range moves the car's steering, so it waits until the slider is let go */
+ i.oninput=()=>{active=key;show(+i.value);if(key!=="range")change(key,+i.value)};
+ i.onchange=()=>{change(key,+i.value);active=null};
+ i.onblur=()=>{if(active===key)active=null};
+ const nudge=n=>{const v=Math.min(+i.max,Math.max(+i.min,+i.value+n*step));show(v);change(key,v)};
+ less.onclick=()=>nudge(-1);more.onclick=()=>nudge(1);
+ row[key]={show,input:i,less,more};box.append(d);
+}
+document.querySelectorAll("[data-rows]").forEach(b=>b.dataset.rows.split(" ").forEach(k=>make(k,b)));
+Object.entries(PEDALS).forEach(([k,name],n)=>{
+ const d=document.createElement("div");d.className="pedal";
+ d.innerHTML='<h3></h3><div class="bars small"><span class="soft">Pedal</span><div class="bar"><b></b></div><span></span><span class="soft">GT7 sees</span><div class="bar out"><b></b></div><span></span></div>';
+ d.querySelector("h3").textContent=name;$("pedals").append(d);
+ ["start","end","curve"].forEach(x=>make(k+"_"+x,d));
+ const b=d.querySelectorAll(".bar b"),t=d.querySelectorAll(".bars span:nth-child(3n)");
+ PEDALS[k]={name,set(raw,out){[raw,out].forEach((v,j)=>{b[j].style.transform="scaleX("+v/65535+")";t[j].textContent=Math.round(v/655.35)+"%"})}};
+});
+
+function say(text){const s=$("say");s.textContent=text;s.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>s.hidden=true,4000)}
+async function ask(path,body){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+ try{
+  const r=await fetch(path,body===undefined?{signal:c.signal}:{method:"POST",headers:{"X-Wheel":"1"},body,signal:c.signal});
+  if(!r.ok){const e=new Error(await r.text());e.told=true;throw e}
+  return await r.json();
+ }finally{clearTimeout(t)}
+}
+async function act(path,body){busy++;try{render(await ask(path,body))}catch(e){say(e.told?e.message:"The PS5 did not answer. Nothing was changed.")}finally{busy--}}
+function change(key,v){waiting[key]=v;if(!timer)timer=setTimeout(flush,80)}
+async function flush(){
+ const w=waiting;waiting={};
+ try{const s=await ask("/api/set",Object.entries(w).map(([k,v])=>k+"="+v).join("\n"));timer=0;if(Object.keys(waiting).length)timer=setTimeout(flush,0);render(s)}
+ catch(e){timer=0;waiting={};say("The PS5 did not answer. That change was not made.");if(state)render(state)}
+}
+function render(s){
+ state=s;
+ for(const k in s.settings)if(row[k]){
+  const [v,lo,hi]=s.settings[k],r=row[k];r.input.min=lo;r.input.max=hi;
+  if(k!==active&&!(k in waiting))r.show(v);
+ }
+ const b=$("stop");b.disabled=false;b.textContent=s.stopped?"Turn forces on":"Stop forces";b.classList.toggle("off",!!s.stopped);
+ $("current").textContent=s.edited?"You have changed "+s.profile+". Save it to keep these settings.":"Using "+s.profile+".";
+ const l=$("list");l.textContent="";
+ [...s.builtin.map(n=>[n,1]),...s.own.map(n=>[n,0])].forEach(([n,fixed])=>{
+  const d=document.createElement("div"),t=document.createElement("div"),u=document.createElement("button");
+  d.className="profile";t.textContent=n;u.type="button";u.textContent=n===s.profile&&!s.edited?"In use":"Use";u.disabled=n===s.profile&&!s.edited;
+  u.setAttribute("aria-label","Use "+n);u.onclick=()=>act("/api/load",n);d.append(t);
+  if(!fixed){const x=document.createElement("button");x.type="button";x.textContent="Delete";x.setAttribute("aria-label","Delete "+n);
+   x.onclick=()=>{if(confirm("Delete the profile "+n+"?"))act("/api/delete",n)};d.append(x)}
+  d.append(u);l.append(d);
+ });
+ if(document.activeElement!==$("name"))$("name").value=s.own.includes(s.profile)?s.profile:"";
+}
+$("stop").onclick=()=>act(state&&state.stopped?"/api/go":"/api/stop","");
+$("save").onsubmit=e=>{e.preventDefault();const n=$("name").value.trim();if(!n){say("Give the profile a name first.");return}$("name").blur();act("/api/save",n)};
+function tab(t){document.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===t;b.setAttribute("aria-selected",on);$(b.dataset.tab).hidden=!on})}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));tab("force");
+
+/* live */
+for(let i=0;i<=8;i++){const a=(i/8*260-130)*Math.PI/180,s=Math.sin(a),c=-Math.cos(a),l=document.createElementNS("http://www.w3.org/2000/svg","line");
+ l.setAttribute("x1",60+52*s);l.setAttribute("y1",60+52*c);l.setAttribute("x2",60+(i%4?46:42)*s);l.setAttribute("y2",60+(i%4?46:42)*c);$("ticks").append(l)}
+const KEEP=480;let force=[],seen=0,misses=0;
+function draw(){
+ const c=$("graph"),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+ const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ g.strokeStyle="#333832";g.lineWidth=1;g.beginPath();for(const y of[.5,h/2,h-.5]){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
+ [["#8b9484",1.5,0],["#ff7a3c",2,1]].forEach(([col,lw,n])=>{g.strokeStyle=col;g.lineWidth=lw;g.lineJoin="round";g.beginPath();
+  force.forEach((f,i)=>{const x=w-(force.length-1-i)*w/(KEEP-1),y=h/2-Math.max(-1,Math.min(1,f[n]/1000))*(h/2-2);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
+}
+function status(t){if($("status").textContent!==t)$("status").textContent=t}
+async function live(){
+ try{
+  const s=await ask("/api/live?since="+seen);misses=0;
+  if(s.n<seen)force=[];
+  seen=s.n;for(let i=0;i<s.force.length;i+=2)force.push([s.force[i],s.force[i+1]]);
+  if(force.length>KEEP)force=force.slice(-KEEP);
+  const deg=s.steer/10,most=state?state.settings.range[0]/2:450;
+  $("hand").setAttribute("transform","rotate("+Math.max(-130,Math.min(130,deg/most*130))+" 60 60)");$("angle").textContent=Math.round(deg)+"°";
+  Object.values(PEDALS).forEach((p,i)=>p.set(s.raw[i],s.out[i]));
+  const last=force[force.length-1];$("now").textContent=last?Math.round(Math.abs(last[1])/10)+"%":"0%";
+  const top=state?state.settings.limit[0]*10-6:994,hit=force.filter(f=>Math.abs(f[1])>=top).length;
+  $("clip").textContent=hit&&force.length?"At the maximum "+Math.max(1,Math.round(hit/force.length*100))+"% of the time":"";
+  status(s.stopped?"Forces are stopped":s.playing?"Connected to GT7":"GT7 is paused or in the background");draw();
+  if(!state||(s.version!==state.version&&!busy&&!timer))render(await ask("/api/state"));
+ }catch(e){if(++misses>2){status("No answer from the PS5. Is wheelg29 running?");$("stop").disabled=true;if(state)state.version=-1}}
+ setTimeout(live,document.hidden?1000:misses?1000:50);
+}
+live();
+</script>
+</body>
+</html>
